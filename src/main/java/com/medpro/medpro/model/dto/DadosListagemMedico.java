@@ -1,19 +1,21 @@
 package com.medpro.medpro.model.dto;
 
 import com.medpro.medpro.enums.Especialidade;
+import com.medpro.medpro.model.entity.Endereco;
 import com.medpro.medpro.model.entity.Medico;
 
-/** DTO resumido usado na listagem paginada de médicos. */
+/** DTO de listagem de médicos, incluindo os dados usados no formulário de edição. */
 public record DadosListagemMedico(
-        Long id,
-        String nome,
-        String email,
-        String telefone,
-        String crm,
-        Especialidade especialidade) {
+        Long id, String nome, String email, String telefone, String crm,
+        Especialidade especialidade, DadosEndereco endereco) {
 
     public DadosListagemMedico(Medico medico) {
         this(medico.getId(), medico.getNome(), medico.getEmail(), medico.getTelefone(),
-                medico.getCrm(), medico.getEspecialidade());
+                medico.getCrm(), medico.getEspecialidade(), converterEndereco(medico.getEndereco()));
+    }
+
+    private static DadosEndereco converterEndereco(Endereco endereco) {
+        return new DadosEndereco(endereco.getLogradouro(), endereco.getBairro(), endereco.getCep(),
+                endereco.getCidade(), endereco.getUf(), endereco.getNumero(), endereco.getComplemento());
     }
 }
