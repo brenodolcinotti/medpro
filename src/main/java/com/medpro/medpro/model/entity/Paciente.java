@@ -1,13 +1,8 @@
 package com.medpro.medpro.model.entity;
 
 import com.medpro.medpro.model.dto.DadosCadastroPaciente;
-import jakarta.persistence.Column;
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import java.time.LocalDate;
 
 /** Entidade JPA que representa um paciente cadastrado na clínica. */
 @Entity
@@ -30,15 +25,20 @@ public class Paciente {
     @Column(nullable = false, unique = true, length = 11)
     private String cpf;
 
+    @Column(name = "data_nascimento")
+    private LocalDate dataNascimento;
+
     @Embedded
     private Endereco endereco;
 
-    /** Construtor exigido pelo JPA. */
     protected Paciente() {
     }
 
-    /** Constrói a entidade a partir do DTO validado recebido pela API. */
     public Paciente(DadosCadastroPaciente dados) {
+        atualizarInformacoes(dados);
+    }
+
+    public void atualizarInformacoes(DadosCadastroPaciente dados) {
         if (dados == null) {
             throw new IllegalArgumentException("Os dados do paciente são obrigatórios.");
         }
@@ -46,6 +46,7 @@ public class Paciente {
         this.email = normalizar(dados.email());
         this.telefone = normalizar(dados.telefone());
         this.cpf = normalizar(dados.cpf());
+        this.dataNascimento = dados.dataNascimento();
         this.endereco = new Endereco(dados.endereco());
     }
 
@@ -58,5 +59,6 @@ public class Paciente {
     public String getEmail() { return email; }
     public String getTelefone() { return telefone; }
     public String getCpf() { return cpf; }
+    public LocalDate getDataNascimento() { return dataNascimento; }
     public Endereco getEndereco() { return endereco; }
 }

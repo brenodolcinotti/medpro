@@ -2,23 +2,12 @@ package com.medpro.medpro.model.entity;
 
 import com.medpro.medpro.enums.Especialidade;
 import com.medpro.medpro.model.dto.DadosCadastroMedico;
-import jakarta.persistence.Column;
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
-/** Entidade JPA que representa um médico da clínica. */
 @Entity
 @Table(name = "medicos")
 public class Medico {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, length = 100)
@@ -40,15 +29,14 @@ public class Medico {
     @Embedded
     private Endereco endereco;
 
-    /** Construtor exigido pelo JPA. */
-    protected Medico() {
+    protected Medico() {}
+
+    public Medico(DadosCadastroMedico dados) {
+        atualizarInformacoes(dados);
     }
 
-    /** Constrói a entidade a partir do DTO validado recebido pela API. */
-    public Medico(DadosCadastroMedico dados) {
-        if (dados == null) {
-            throw new IllegalArgumentException("Os dados do médico são obrigatórios.");
-        }
+    public void atualizarInformacoes(DadosCadastroMedico dados) {
+        if (dados == null) throw new IllegalArgumentException("Os dados do médico são obrigatórios.");
         this.nome = normalizar(dados.nome());
         this.email = normalizar(dados.email());
         this.telefone = normalizar(dados.telefone());
@@ -57,9 +45,7 @@ public class Medico {
         this.endereco = new Endereco(dados.endereco());
     }
 
-    private static String normalizar(String valor) {
-        return valor == null ? null : valor.trim();
-    }
+    private static String normalizar(String valor) { return valor == null ? null : valor.trim(); }
 
     public Long getId() { return id; }
     public String getNome() { return nome; }
