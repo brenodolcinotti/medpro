@@ -29,6 +29,9 @@ public class Medico {
     @Embedded
     private Endereco endereco;
 
+    @Column(nullable = false)
+    private boolean ativo = true;
+
     protected Medico() {}
 
     public Medico(DadosCadastroMedico dados) {
@@ -54,4 +57,8 @@ public class Medico {
     public String getTelefone() { return telefone; }
     public Especialidade getEspecialidade() { return especialidade; }
     public Endereco getEndereco() { return endereco; }
+    public boolean isAtivo() { return ativo; }
+
+    /** Marca o médico como inativo: ele deixa de poder receber novas consultas. */
+    public void inativar() { this.ativo = false; }
 }

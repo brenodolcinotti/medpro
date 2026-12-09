@@ -69,6 +69,14 @@ public class MedicoController {
         return ResponseEntity.noContent().build();
     }
 
+    /** Inativa o médico: ele não poderá mais receber novas consultas. */
+    @PatchMapping("/{id}/inativacao")
+    @Transactional
+    public ResponseEntity<Void> inativar(@PathVariable Long id) {
+        buscarMedico(id).inativar();
+        return ResponseEntity.noContent().build();
+    }
+
     private Medico buscarMedico(Long id) {
         return medicoRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Médico não encontrado."));

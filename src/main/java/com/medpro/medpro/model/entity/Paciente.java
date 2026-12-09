@@ -31,6 +31,9 @@ public class Paciente {
     @Embedded
     private Endereco endereco;
 
+    @Column(nullable = false)
+    private boolean ativo = true;
+
     protected Paciente() {
     }
 
@@ -61,4 +64,8 @@ public class Paciente {
     public String getCpf() { return cpf; }
     public LocalDate getDataNascimento() { return dataNascimento; }
     public Endereco getEndereco() { return endereco; }
+    public boolean isAtivo() { return ativo; }
+
+    /** Marca o paciente como inativo: ele deixa de poder receber novas consultas. */
+    public void inativar() { this.ativo = false; }
 }

@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: medpro
+      POSTGRES_USER: medpro
+      POSTGRES_PASSWORD: medpro
+    ports:
+      - "5432:5432"
+    volumes:
+      - medpro-dados:/var/lib/postgresql/data
+
+  api:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/medpro
+      DB_USER: medpro
+      DB_PASSWORD: medpro
+      JWT_SECRET: troque-este-segredo-em-producao
+    ports:
+      - "8080:8080"
+
+volumes:
+  medpro-dados:
